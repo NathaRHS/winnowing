@@ -168,7 +168,6 @@
         .btn-disabled {
             background: #dfe7ef;
             color: #7b8794;
-            cursor: not-allowed;
         }
         .stack > * + * {
             margin-top: 14px;

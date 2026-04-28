@@ -18,6 +18,7 @@
             <div class="actions">
                 <a class="btn btn-primary" href="{{ route('teacher.exams.edit', $exam) }}">Modifier</a>
                 <a class="btn btn-secondary" href="{{ route('teacher.exams.submissions.index', $exam) }}">Voir les soumissions</a>
+                <a class="btn btn-secondary" href="{{ route('teacher.exams.comparisons.create', $exam) }}">Comparer des soumissions</a>
                 <a class="btn btn-secondary" href="{{ route('teacher.exams.reports.index', $exam) }}">Voir les rapports</a>
             </div>
         </div>

@@ -2,19 +2,25 @@
 
 @section('title', 'Soumissions examen')
 @section('page_title', 'Soumissions de ' . $exam->title)
-@section('page_note', 'Vue professeur par examen, préparée pour le futur lancement d’analyse.')
+@section('page_note', 'Vue professeur par examen avec suppression de soumissions.')
 
 @section('content')
+    @if (session('success'))
+        <div class="card" style="margin-bottom: 18px; border-color: #b7dfc8;">
+            <span class="status success">{{ session('success') }}</span>
+        </div>
+    @endif
+
     <div class="card">
         <div class="actions" style="justify-content: space-between; margin-bottom: 16px;">
-            <a class="btn btn-secondary" href="{{ route('teacher.exams.show', $exam) }}">Retour à l’examen</a>
-            <button type="button" class="btn btn-disabled">Lancer l’analyse à brancher</button>
+            <a class="btn btn-secondary" href="{{ route('teacher.exams.show', $exam) }}">Retour a l examen</a>
+            <button type="button" class="btn btn-disabled">Lancer l analyse a brancher</button>
         </div>
         <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
-                        <th>Étudiant</th>
+                        <th>Etudiant</th>
                         <th>Archive</th>
                         <th>Statut</th>
                         <th>Date</th>
@@ -28,7 +34,16 @@
                             <td>{{ $submission->original_filename }}</td>
                             <td><span class="status">{{ $submission->status }}</span></td>
                             <td>{{ optional($submission->submitted_at)->format('d/m/Y H:i') ?? '-' }}</td>
-                            <td><a class="btn btn-secondary" href="{{ route('teacher.submissions.show', $submission) }}">Voir</a></td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn btn-secondary" href="{{ route('teacher.submissions.show', $submission) }}">Voir</a>
+                                    <form action="{{ route('teacher.submissions.destroy', $submission) }}" method="POST" onsubmit="return confirm('Supprimer cette soumission ?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-secondary">Supprimer</button>
+                                    </form>
+                                </div>
+                            </td>
                         </tr>
                     @empty
                         <tr>

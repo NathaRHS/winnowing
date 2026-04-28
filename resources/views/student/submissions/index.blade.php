@@ -2,16 +2,22 @@
 
 @section('title', 'Mes soumissions')
 @section('page_title', 'Historique des soumissions')
-@section('page_note', 'Vue étudiante sans score de plagiat, limitée aux informations de dépôt.')
+@section('page_note', 'Vue etudiante avec suppression de soumissions de test.')
 
 @section('content')
+    @if (session('success'))
+        <div class="card" style="margin-bottom: 18px; border-color: #b7dfc8;">
+            <span class="status success">{{ session('success') }}</span>
+        </div>
+    @endif
+
     <div class="card">
         <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
                         <th>Examen</th>
-                        <th>Étudiant</th>
+                        <th>Etudiant</th>
                         <th>Fichier</th>
                         <th>Statut</th>
                         <th>Date</th>
@@ -26,7 +32,16 @@
                             <td>{{ $submission->original_filename }}</td>
                             <td><span class="status">{{ $submission->status }}</span></td>
                             <td>{{ optional($submission->submitted_at)->format('d/m/Y H:i') ?? '-' }}</td>
-                            <td><a class="btn btn-secondary" href="{{ route('student.submissions.show', $submission) }}">Voir</a></td>
+                            <td>
+                                <div class="actions">
+                                    <a class="btn btn-secondary" href="{{ route('student.submissions.show', $submission) }}">Voir</a>
+                                    <form action="{{ route('student.submissions.destroy', $submission) }}" method="POST" onsubmit="return confirm('Supprimer cette soumission ?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-secondary">Supprimer</button>
+                                    </form>
+                                </div>
+                            </td>
                         </tr>
                     @empty
                         <tr>
